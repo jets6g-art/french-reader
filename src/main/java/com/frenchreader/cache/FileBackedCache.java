@@ -51,7 +51,7 @@ public final class FileBackedCache<V> implements AutoCloseable {
         // access order: get() refreshes an entry, the eldest is evicted first
         this.map = new LinkedHashMap<>(16, 0.75f, true) {
             @Override
-            protected boolean removeEldestEntry(Map.Entry<String, Entry<V>> eldest) {
+            protected boolean removeEldestEntry(Map.Entry<String, FileBackedCache.Entry<V>> eldest) {
                 return size() > FileBackedCache.this.maxEntries;
             }
         };
