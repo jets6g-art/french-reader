@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyDescription;
  * Also the output schema handed to Claude: the descriptions below are the field-level
  * instructions the model sees, so edit them to tune the answers.
  *
- * The first six fields always describe the clicked word itself. The idiom fields are filled only
+ * The first seven fields always describe the clicked word itself. The idiom fields are filled only
  * when that word is part of an idiom or fixed expression in the sentence; otherwise they are empty
  * (and null in answers cached before they existed).
  */
@@ -15,6 +15,12 @@ public record LookupResponse(
                 + "masculine singular for nouns and adjectives. Never the whole idiom (that goes in \"idiom\") "
                 + "and never another word of it: \"compte\" in \"tenir compte de\" is \"compte\", not \"tenir\".")
         String lemma,
+        @JsonPropertyDescription("Pronunciation of the clicked text exactly as written in the sentence (not the "
+                + "lemma), in IPA, standard French, without slashes or brackets. Only the clicked text, never "
+                + "the words around it, but every part of it, "
+                + "including an elided article or pronoun before an apostrophe: \"l'entreprise\" is "
+                + "\"lɑ̃tʁəpʁiz\", never \"ɑ̃tʁəpʁiz\"; \"qu'il\" is \"kil\"; \"serait\" is \"sɛʁɛ\".")
+        String ipa,
         @JsonPropertyDescription("Part of speech of the clicked word in English, lowercase, e.g. \"verb\", "
                 + "\"noun (f.)\", \"adjective\", \"adverb\", \"preposition\", \"conjunction\".")
         String pos,

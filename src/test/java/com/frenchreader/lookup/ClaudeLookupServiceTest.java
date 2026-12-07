@@ -131,7 +131,7 @@ class ClaudeLookupServiceTest {
         // structured output: the schema must carry all six fields
         JsonNode schema = body.path("output_config").path("format").path("schema").path("properties");
         assertThat(schema.fieldNames()).toIterable()
-                .containsExactlyInAnyOrder("lemma", "pos", "meaning", "register", "gloss", "note",
+                .containsExactlyInAnyOrder("lemma", "ipa", "pos", "meaning", "register", "gloss", "note",
                         "idiom", "idiomMeaning", "idiomGloss", "idiomNote");
     }
 
@@ -183,7 +183,7 @@ class ClaudeLookupServiceTest {
     }
 
     private static LookupResponse withIdiom(String lemma, String idiom) {
-        return new LookupResponse(lemma, "x", "m", "courant", "g", "n", idiom, "im", "ig", "in");
+        return new LookupResponse(lemma, "ipa", "x", "m", "courant", "g", "n", idiom, "im", "ig", "in");
     }
 
     @Test

@@ -187,7 +187,7 @@ class ClaudeLookupService implements LookupService {
                 return r;
             }
         }
-        return new LookupResponse(r.lemma(), r.pos(), r.meaning(), r.register(), r.gloss(), r.note(), "", "", "", "");
+        return new LookupResponse(r.lemma(), r.ipa(), r.pos(), r.meaning(), r.register(), r.gloss(), r.note(), "", "", "", "");
     }
 
     private static String normalize(String s) {

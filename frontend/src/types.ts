@@ -13,6 +13,8 @@ export interface Lookup {
  * The idiom fields are empty when there is none, and null in answers cached before they existed.
  */
 export interface LookupResult extends Lookup {
+  /** IPA of the clicked word as written; null in answers cached before it existed. */
+  ipa?: string | null;
   idiom?: string | null;
   idiomMeaning?: string | null;
   idiomGloss?: string | null;

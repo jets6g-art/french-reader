@@ -7,7 +7,6 @@ import java.util.function.BiConsumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import com.frenchreader.cache.FileBackedCache;
@@ -23,7 +22,6 @@ import com.frenchreader.cache.FileBackedCache;
  * Known tradeoff: an ambiguous word is answered once and reused (e.g. "porte" as noun vs verb).
  */
 @Service
-@Primary
 class CachingLookupService implements LookupService {
 
     private static final Logger log = LoggerFactory.getLogger(CachingLookupService.class);
@@ -50,7 +48,8 @@ class CachingLookupService implements LookupService {
         String key = key(word);
         if (singleWord) {
             var hit = cache.get(key);
-            if (hit.isPresent()) {
+            // Answers cached before the pronunciation existed are looked up once more to get it.
+            if (hit.isPresent() && hit.get().value().ipa() != null) {
                 log.info("Lookup cache hit: {}", key);
                 return hit.get().value();
             }

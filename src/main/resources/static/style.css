@@ -179,6 +179,7 @@ body {
 }
 
 .popup-word { font-size: 1.25rem; font-weight: 700; }
+.popup-ipa { font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Segoe UI", "Lucida Sans Unicode", sans-serif; }
 .popup-muted { color: var(--muted); }
 .popup-meaning { font-weight: 600; }
 .popup-gloss { font-style: italic; }

@@ -277,6 +277,8 @@ function saveButton(word, sentence, r) {
 function wordLines(word, r) {
     const meta = [r.lemma && r.lemma !== word ? `→ ${r.lemma}` : "", r.pos, r.register].filter(Boolean).join(" · ");
     const lines = [wordHeading(word)];
+    if (r.ipa)
+        lines.push(popupLine("popup-ipa", `/${r.ipa.replace(/^[/[]|[/\]]$/g, "")}/`));
     if (meta)
         lines.push(popupLine("popup-muted", meta));
     if (r.meaning)

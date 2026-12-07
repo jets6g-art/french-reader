@@ -312,6 +312,7 @@ function saveButton(word: string, sentence: string, r: Lookup): HTMLElement {
 function wordLines(word: string, r: Partial<LookupResult>): HTMLElement[] {
   const meta = [r.lemma && r.lemma !== word ? `→ ${r.lemma}` : "", r.pos, r.register].filter(Boolean).join(" · ");
   const lines = [wordHeading(word)];
+  if (r.ipa) lines.push(popupLine("popup-ipa", `/${r.ipa.replace(/^[/[]|[/\]]$/g, "")}/`));
   if (meta) lines.push(popupLine("popup-muted", meta));
   if (r.meaning) lines.push(popupLine("popup-meaning", r.meaning));
   if (r.gloss) lines.push(popupLine("popup-gloss", r.gloss));
